@@ -1,21 +1,15 @@
 class Solution {
 public:
     bool canJump(vector<int>& nums) {
-        //Bottom - up approach
+        //Gready approach
         int n = nums.size();
-        vector<bool> dp(n, false);
+        int mx  = 0;
 
-        dp[0] = true;
-
-        for(int i = 1; i < n; i++) {
-            for(int j = i - 1; j >= 0; j--) {
-                if(dp[j] && j + nums[j] >= i) {
-                    dp[i] = true;
-                    break;
-                }
-            }
+        for(int i = 0; i < n; i++) {
+            if(i > mx) return false;
+            mx = max(mx, i + nums[i]);
         }
 
-        return dp[n-1];
+        return true;;
     }
 };
