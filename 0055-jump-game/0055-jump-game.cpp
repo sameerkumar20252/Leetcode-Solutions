@@ -1,27 +1,21 @@
 class Solution {
 public:
-    bool isJump(vector<int>& nums, vector<int>& dp, int idx) {
-        if(idx == nums.size() - 1) {
-            return dp[idx] = true;
-        }
-        else if(idx >= nums.size()) return false;
+    bool canJump(vector<int>& nums) {
+        //Bottom - up approach
+        int n = nums.size();
+        vector<bool> dp(n, false);
 
-        else if(dp[idx] != -1) {
-            return dp[idx];
-        }
+        dp[0] = true;
 
-        for(int i = 1; i <= nums[idx]; i++) {
-            if(isJump(nums, dp, idx + i)) {
-                return dp[idx] = true;
+        for(int i = 1; i < n; i++) {
+            for(int j = i - 1; j >= 0; j--) {
+                if(dp[j] && j + nums[j] >= i) {
+                    dp[i] = true;
+                    break;
+                }
             }
         }
 
-        return dp[idx] = false;
-    }
-
-    bool canJump(vector<int>& nums) {
-        int n = nums.size();
-        vector<int> dp(n, -1);
-        return isJump(nums, dp, 0);
+        return dp[n-1];
     }
 };
