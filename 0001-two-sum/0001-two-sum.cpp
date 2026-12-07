@@ -1,6 +1,11 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
+        return helper(nums, target);
+    }
+
+private:
+    vector<int> helper(vector<int>& nums, int target) {
         vector<int> ans;
         int n=nums.size();
         for(int i=0;i<n;i++){
