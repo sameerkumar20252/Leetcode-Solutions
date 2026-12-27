@@ -1,22 +1,29 @@
 class Solution {
 public:
-    int dp[1000][1000];
-    int lcs(string& s1, string& s2, int idx1, int idx2) {
-        if(idx1 == s1.length() || idx2 == s2.length()) return 0;
-
-        if(dp[idx1][idx2] != -1) {
-            return dp[idx1][idx2];
-        }
-        else if(s1[idx1] == s2[idx2]) {
-            return dp[idx1][idx2] = 1 + lcs(s1, s2, idx1+1, idx2+1);
-        }
-
-        return dp[idx1][idx2] = max(lcs(s1, s2, idx1+1, idx2),
-                                    lcs(s1, s2, idx1, idx2+1));
-    }
-
     int longestCommonSubsequence(string text1, string text2) {
-        memset(dp, -1, sizeof(dp));
-        return lcs(text1, text2, 0, 0);
+        int m = text1.size();
+        int n = text2.size();
+        int dp[m+1][n+1];
+
+        for(int i = 0; i <= m; i++) {
+            dp[i][0] = 0;
+        }
+
+        for(int i = 0; i <= n; i++) {
+            dp[0][i] = 0;
+        }
+
+        for(int i = 1; i <= m; i++) {
+            for(int j = 1;j <= n; j++) {
+                if(text1[i-1] == text2[j-1]) {
+                    dp[i][j] = 1 + dp[i-1][j-1];
+                }
+                else {
+                    dp[i][j] = max(dp[i-1][j], dp[i][j-1]);
+                }
+            }
+        }
+
+        return dp[m][n];
     }
 };
