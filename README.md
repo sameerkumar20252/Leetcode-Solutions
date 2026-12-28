@@ -166,6 +166,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0027-remove-element](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0027-remove-element) |
 | [0031-next-permutation](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0031-next-permutation) |
 | [0037-sudoku-solver](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0037-sudoku-solver) |
+| [0039-combination-sum](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0039-combination-sum) |
 | [0042-trapping-rain-water](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0042-trapping-rain-water) |
 | [0045-jump-game-ii](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0045-jump-game-ii) |
 | [0046-permutations](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0046-permutations) |
@@ -354,6 +355,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0022-generate-parentheses](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0022-generate-parentheses) |
 | [0037-sudoku-solver](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0037-sudoku-solver) |
+| [0039-combination-sum](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0039-combination-sum) |
 | [0046-permutations](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0046-permutations) |
 | [0051-n-queens](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0051-n-queens) |
 | [0078-subsets](https://github.com/sameerkumar20252/Leetcode-Solutions/tree/master/0078-subsets) |
