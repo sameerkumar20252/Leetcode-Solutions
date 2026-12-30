@@ -2,21 +2,16 @@ class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
         int n = arr.size();
-        vector<int> hash(n , true);
+        unordered_map<string,int> m;
+
         for(int i = 0; i < n; i++) {
-            for(int j = 0; j < n; j++) {
-                if(i != j) {
-                    if(arr[i] == arr[j]) {
-                        hash[i] = false;
-                    }
-                }
-            }
+            m[arr[i]]++;
         }
 
         for(int i = 0; i < n; i++) {
-            if(hash[i]) {
-                if(k == 1) return arr[i];
+            if(m[arr[i]] == 1) {
                 k--;
+                if(k == 0) return arr[i];
             }
         }
 
